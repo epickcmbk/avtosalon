@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ car.name }}{% endblock %}
+
+{% block content %}
+<div style="max-width:800px;margin:auto">
+    <img src="{{ car.image.url }}" style="width:100%;border-radius:20px;margin-bottom:20px">
+
+    <h2>{{ car.name }}</h2>
+    <p><b>Narxi:</b> ${{ car.price }}</p>
+    <p><b>Rangi:</b> {{ car.colour }}</p>
+    <p><b>Motor:</b> {{ car.motor_turi }}</p>
+    <p><b>Ot kuchi:</b> {{ car.horse_power }} HP</p>
+</div>
+{% endblock %}

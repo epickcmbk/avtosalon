@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ autosalon.title }}{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom:30px">{{ autosalon.title }} mashinalari</h2>
+
+<div class="grid">
+    {% for car in cars %}
+    <div class="card">
+        <img src="{{ car.image.url }}" alt="{{ car.name }}">
+        <div class="card-body">
+            <h3>{{ car.name }}</h3>
+            <p>Narxi: ${{ car.price }}</p>
+            <a class="btn" href="{% url 'car' car.id %}">
+                Batafsil
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
